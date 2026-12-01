@@ -1,0 +1,80 @@
+{
+  "artifacts": {
+    "midi": "quantum-symphony-d-major.mid",
+    "provenance": "provenance.json",
+    "wav": "quantum-symphony-d-major.wav",
+    "xml_report": "compliance-report-draft.xml"
+  },
+  "composer": {
+    "midi_notes": 179,
+    "note": "model path failed (llama.cpp server unreachable at http://127.0.0.1:8080/v1/chat/completions: timed out); deterministic fallback used",
+    "source": "fallback"
+  },
+  "demo": "Quantum Symphony in D Major",
+  "distributed": {
+    "chunk_bytes": 1000000,
+    "chunked_equals_direct": true,
+    "chunks": 12,
+    "engine": "sequential",
+    "total_samples": 1440000
+  },
+  "eeg": {
+    "alpha_power": 4113.353,
+    "attention": 0.0589,
+    "beta_power": 257.41,
+    "lsl_outlet_created": false,
+    "parameters": {
+      "filter_cutoff_hz": 860.5,
+      "reverb_mix": 0.118,
+      "tempo_nudge_bpm": -1.76
+    },
+    "source": "synthetic (simulated)"
+  },
+  "measured_latency_ms": 5.363,
+  "neural": {
+    "available": false,
+    "note": "neural stage unavailable (torch not installed); classical DSP path used"
+  },
+  "optimizer": {
+    "best_point": [
+      0.6288937166451695,
+      0.38193914969299214,
+      0.7752356980632829
+    ],
+    "best_value": 0.008162141764394814,
+    "iterations": 500,
+    "solver": "simulated-annealing-local",
+    "timed_out": false
+  },
+  "provenance_packet_verified": true,
+  "quantum_ab": {
+    "backend": "seeded-standin",
+    "gain_bound": 0.2,
+    "peak_delta": 0.219445,
+    "quantum_off_peak": 0.851822,
+    "quantum_off_rms": 0.328053,
+    "quantum_on_peak": 0.811877,
+    "quantum_on_rms": 0.276081,
+    "rms_delta": 0.079282
+  },
+  "realtime": {
+    "bci_source": "synthetic",
+    "buffers_processed": 187,
+    "max_process_ms": 0.7322,
+    "mean_process_ms": 0.0292,
+    "osc_messages": 0,
+    "quantum_buffers": 11,
+    "quantum_share": 0.0588
+  },
+  "sample_rate_hz": 48000,
+  "seed": 0,
+  "style": "neobaroque",
+  "timings_seconds": {
+    "compose_seconds": 30.2839,
+    "distributed_render_seconds": 1.482,
+    "eeg_seconds": 0.0043,
+    "optimizer_seconds": 0.0127,
+    "render_seconds": 1.423,
+    "total_seconds": 34.395
+  }
+}

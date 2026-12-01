@@ -1,0 +1,35 @@
+{
+  "audio": {
+    "bytes": 2880044,
+    "file": "quantum-symphony-d-major.wav",
+    "sha256": "0e3567f856b21434f134dd6604ed8ab58ca07dea31968189d8613d3cc338da05"
+  },
+  "created_utc": "2026-12-01T23:00:12.699211+00:00",
+  "creators": [
+    "Aries Hilton"
+  ],
+  "metrics": {
+    "chunked_equals_direct": true,
+    "composer_source": "fallback",
+    "distributed_chunks": 12,
+    "duration_seconds": 30.0,
+    "measured_latency_ms": 5.363,
+    "midi_notes": 179,
+    "optimizer_best_value": 0.008162,
+    "quantum_backend": "seeded-standin",
+    "quantum_peak_delta": 0.219445,
+    "quantum_rms_delta": 0.079282,
+    "sample_rate_hz": 48000
+  },
+  "midi": {
+    "file": "quantum-symphony-d-major.mid",
+    "sha256": "2634831b4e686d0d885aa12ee87d8538b9def5eb0831026c37b963565a2a4b8a"
+  },
+  "quantum_tag": "qb-10110000110111111110101111010001",
+  "registration": {
+    "note": "Local provenance packet only. No USPTO or WIPO registration was requested or obtained; filing is a human step.",
+    "status": "not-filed"
+  },
+  "schema": "neurobeat-provenance/1.0",
+  "title": "Quantum Symphony in D Major"
+}

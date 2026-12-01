@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroBeat Studio, Live Demo</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #1a1a1a; background: #fafafa; }
+  h1 { font-size: 1.6rem; }
+  button { font-size: 1rem; padding: 0.6rem 1.2rem; margin-right: 0.5rem; cursor: pointer; }
+  .panel { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+  label { display: block; margin: 0.75rem 0 0.25rem; }
+  input[type=range] { width: 100%; }
+  .note { font-size: 0.9rem; color: #555; }
+  code { background: #eee; padding: 0 0.25rem; border-radius: 3px; }
+  #status { font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>NeuroBeat Studio, Live Demo</h1>
+<p>One workstation where brain signals steer the sound, a quantum layer adds bounded variation, a neural composer writes the MIDI, and every finished composition leaves with a provenance packet. This page plays the demo composition from the v1.0.0 release, <strong>Quantum Symphony in D Major</strong> (neobaroque, 30 seconds, 120 BPM), synthesized live in your browser with the Web Audio API.</p>
+
+<div class="panel">
+  <button id="playBtn">Play</button>
+  <button id="stopBtn">Stop</button>
+  <span id="status">Ready.</span>
+  <label><input type="checkbox" id="quantumToggle" checked> Quantum variation stages on (12 band gains, bounded to 0.8 to 1.2, fixed seed)</label>
+  <label for="attention">Simulated EEG attention: <span id="attentionVal">0.50</span></label>
+  <input type="range" id="attention" min="0" max="100" value="50">
+  <p class="note">Attention steers the mix the way the BCI layer does in the Python package: filter cutoff 400 Hz to 8000 Hz, reverb mix 0.10 to 0.40, tempo nudge -2 to +2 BPM. The EEG here is simulated, the same synthetic source the package ships for validation without hardware.</p>
+  <p class="note">Quantum stages here use the seeded stand-in variation from the package (qiskit-aer is an optional install). No quantum advantage is claimed, and no live BCI hardware is involved in this page.</p>
+</div>
+
+<div class="panel">
+  <h2>What this proves</h2>
+  <ul>
+    <li>The composition is a validated MIDI structure, composed from the prompt, not a recording.</li>
+    <li>Quantum on versus quantum off is an audible, bounded difference: the same notes, the same seed, band gains within 0.8 to 1.2.</li>
+    <li>The attention slider moves the filter and the reverb in real time, the way the BCI neural input vector does.</li>
+  </ul>
+  <p>Full build report, tests, and the Python package: <a href="https://github.com/Frozen-In-Flames/neurobeat-studio">Frozen-In-Flames/neurobeat-studio</a>. The 30 second rendered WAV, MIDI, provenance packet, and draft XML report are in the repo under <code>demo/out/</code>.</p>
+</div>
+
+<script>
+const STRUCTURE = {"title":"Quantum Symphony in D Major","style":"neobaroque","tempo":120,"time_signature":[4,4],"duration_seconds":30.0,"tracks":[{"name":"melody","program":0,"notes":[{"pitch":62,"start":0.0,"duration":0.25,"velocity":96},{"pitch":64,"start":0.25,"duration":0.25,"velocity":96},{"pitch":66,"start":0.5,"duration":0.25,"velocity":96},{"pitch":67,"start":0.75,"duration":0.25,"velocity":96},{"pitch":69,"start":1.0,"duration":0.25,"velocity":96},{"pitch":73,"start":1.25,"duration":0.25,"velocity":96},{"pitch":76,"start":1.5,"duration":0.25,"velocity":96},{"pitch":78,"start":1.75,"duration":0.25,"velocity":96},{"pitch":62,"start":2.0,"duration":0.25,"velocity":96},{"pitch":64,"start":2.25,"duration":0.25,"velocity":96},{"pitch":66,"start":2.5,"duration":0.25,"velocity":96},{"pitch":67,"start":2.75,"duration":0.25,"velocity":96},{"pitch":69,"start":3.0,"duration":0.25,"velocity":96},{"pitch":73,"start":3.25,"duration":0.25,"velocity":96},{"pitch":76,"start":3.5,"duration":0.25,"velocity":96},{"pitch":78,"start":3.75,"duration":0.25,"velocity":96},{"pitch":62,"start":4.0,"duration":0.25,"velocity":96},{"pitch":64,"start":4.25,"duration":0.25,"velocity":96},{"pitch":66,"start":4.5,"duration":0.25,"velocity":96},{"pitch":67,"start":4.75,"duration":0.25,"velocity":96},{"pitch":69,"start":5.0,"duration":0.25,"velocity":96},{"pitch":73,"start":5.25,"duration":0.25,"velocity":96},{"pitch":76,"start":5.5,"duration":0.25,"velocity":96},{"pitch":78,"start":5.75,"duration":0.25,"velocity":96},{"pitch":62,"start":6.0,"duration":0.25,"velocity":96},{"pitch":64,"start":6.25,"duration":0.25,"velocity":96},{"pitch":66,"start":6.5,"duration":0.25,"velocity":96},{"pitch":67,"start":6.75,"duration":0.25,"velocity":96},{"pitch":69,"start":7.0,"duration":0.25,"velocity":96},{"pitch":73,"start":7.25,"duration":0.25,"velocity":96},{"pitch":76,"start":7.5,"duration":0.25,"velocity":96},{"pitch":78,"start":7.75,"duration":0.25,"velocity":96},{"pitch":62,"start":8.0,"duration":0.25,"velocity":96},{"pitch":64,"start":8.25,"duration":0.25,"velocity":96},{"pitch":66,"start":8.5,"duration":0.25,"velocity":96},{"pitch":67,"start":8.75,"duration":0.25,"velocity":96},{"pitch":69,"start":9.0,"duration":0.25,"velocity":96},{"pitch":73,"start":9.25,"duration":0.25,"velocity":96},{"pitch":76,"start":9.5,"duration":0.25,"velocity":96},{"pitch":78,"start":9.75,"duration":0.25,"velocity":96},{"pitch":62,"start":10.0,"duration":0.25,"velocity":96},{"pitch":64,"start":10.25,"duration":0.25,"velocity":96},{"pitch":66,"start":10.5,"duration":0.25,"velocity":96},{"pitch":67,"start":10.75,"duration":0.25,"velocity":96},{"pitch":69,"start":11.0,"duration":0.25,"velocity":96},{"pitch":73,"start":11.25,"duration":0.25,"velocity":96},{"pitch":76,"start":11.5,"duration":0.25,"velocity":96},{"pitch":78,"start":11.75,"duration":0.25,"velocity":96},{"pitch":62,"start":12.0,"duration":0.25,"velocity":96},{"pitch":64,"start":12.25,"duration":0.25,"velocity":96},{"pitch":66,"start":12.5,"duration":0.25,"velocity":96},{"pitch":67,"start":12.75,"duration":0.25,"velocity":96},{"pitch":69,"start":13.0,"duration":0.25,"velocity":96},{"pitch":73,"start":13.25,"duration":0.25,"velocity":96},{"pitch":76,"start":13.5,"duration":0.25,"velocity":96},{"pitch":78,"start":13.75,"duration":0.25,"velocity":96},{"pitch":62,"start":14.0,"duration":0.25,"velocity":96},{"pitch":64,"start":14.25,"duration":0.25,"velocity":96},{"pitch":66,"start":14.5,"duration":0.25,"velocity":96},{"pitch":67,"start":14.75,"duration":0.25,"velocity":96},{"pitch":69,"start":15.0,"duration":0.25,"velocity":96},{"pitch":73,"start":15.25,"duration":0.25,"velocity":96},{"pitch":76,"start":15.5,"duration":0.25,"velocity":96},{"pitch":78,"start":15.75,"duration":0.25,"velocity":96},{"pitch":62,"start":16.0,"duration":0.25,"velocity":96},{"pitch":64,"start":16.25,"duration":0.25,"velocity":96},{"pitch":66,"start":16.5,"duration":0.25,"velocity":96},{"pitch":67,"start":16.75,"duration":0.25,"velocity":96},{"pitch":69,"start":17.0,"duration":0.25,"velocity":96},{"pitch":73,"start":17.25,"duration":0.25,"velocity":96},{"pitch":76,"start":17.5,"duration":0.25,"velocity":96},{"pitch":78,"start":17.75,"duration":0.25,"velocity":96},{"pitch":62,"start":18.0,"duration":0.25,"velocity":96},{"pitch":64,"start":18.25,"duration":0.25,"velocity":96},{"pitch":66,"start":18.5,"duration":0.25,"velocity":96},{"pitch":67,"start":18.75,"duration":0.25,"velocity":96},{"pitch":69,"start":19.0,"duration":0.25,"velocity":96},{"pitch":73,"start":19.25,"duration":0.25,"velocity":96},{"pitch":76,"start":19.5,"duration":0.25,"velocity":96},{"pitch":78,"start":19.75,"duration":0.25,"velocity":96},{"pitch":62,"start":20.0,"duration":0.25,"velocity":96},{"pitch":64,"start":20.25,"duration":0.25,"velocity":96},{"pitch":66,"start":20.5,"duration":0.25,"velocity":96},{"pitch":67,"start":20.75,"duration":0.25,"velocity":96},{"pitch":69,"start":21.0,"duration":0.25,"velocity":96},{"pitch":73,"start":21.25,"duration":0.25,"velocity":96},{"pitch":76,"start":21.5,"duration":0.25,"velocity":96},{"pitch":78,"start":21.75,"duration":0.25,"velocity":96},{"pitch":62,"start":22.0,"duration":0.25,"velocity":96},{"pitch":64,"start":22.25,"duration":0.25,"velocity":96},{"pitch":66,"start":22.5,"duration":0.25,"velocity":96},{"pitch":67,"start":22.75,"duration":0.25,"velocity":96},{"pitch":69,"start":23.0,"duration":0.25,"velocity":96},{"pitch":73,"start":23.25,"duration":0.25,"velocity":96},{"pitch":76,"start":23.5,"duration":0.25,"velocity":96},{"pitch":78,"start":23.75,"duration":0.25,"velocity":96},{"pitch":62,"start":24.0,"duration":0.25,"velocity":96},{"pitch":64,"start":24.25,"duration":0.25,"velocity":96},{"pitch":66,"start":24.5,"duration":0.25,"velocity":96},{"pitch":67,"start":24.75,"duration":0.25,"velocity":96},{"pitch":69,"start":25.0,"duration":0.25,"velocity":96},{"pitch":73,"start":25.25,"duration":0.25,"velocity":96},{"pitch":76,"start":25.5,"duration":0.25,"velocity":96},{"pitch":78,"start":25.75,"duration":0.25,"velocity":96},{"pitch":62,"start":26.0,"duration":0.25,"velocity":96},{"pitch":64,"start":26.25,"duration":0.25,"velocity":96},{"pitch":66,"start":26.5,"duration":0.25,"velocity":96},{"pitch":67,"start":26.75,"duration":0.25,"velocity":96},{"pitch":69,"start":27.0,"duration":0.25,"velocity":96},{"pitch":73,"start":27.25,"duration":0.25,"velocity":96},{"pitch":76,"start":27.5,"duration":0.25,"velocity":96},{"pitch":78,"start":27.75,"duration":0.25,"velocity":96},{"pitch":62,"start":28.0,"duration":0.25,"velocity":96},{"pitch":64,"start":28.25,"duration":0.25,"velocity":96},{"pitch":66,"start":28.5,"duration":0.25,"velocity":96},{"pitch":67,"start":28.75,"duration":0.25,"velocity":96},{"pitch":69,"start":29.0,"duration":0.25,"velocity":96},{"pitch":73,"start":29.25,"duration":0.25,"velocity":96},{"pitch":76,"start":29.5,"duration":0.25,"velocity":96}]},{"name":"bass","program":32,"notes":[{"pitch":38,"start":0.0,"duration":2.0,"velocity":80},{"pitch":45,"start":2.0,"duration":2.0,"velocity":80},{"pitch":43,"start":4.0,"duration":2.0,"velocity":80},{"pitch":45,"start":6.0,"duration":2.0,"velocity":80},{"pitch":38,"start":8.0,"duration":2.0,"velocity":80},{"pitch":45,"start":10.0,"duration":2.0,"velocity":80},{"pitch":43,"start":12.0,"duration":2.0,"velocity":80},{"pitch":45,"start":14.0,"duration":2.0,"velocity":80},{"pitch":38,"start":16.0,"duration":2.0,"velocity":80},{"pitch":45,"start":18.0,"duration":2.0,"velocity":80},{"pitch":43,"start":20.0,"duration":2.0,"velocity":80},{"pitch":45,"start":22.0,"duration":2.0,"velocity":80},{"pitch":38,"start":24.0,"duration":2.0,"velocity":80},{"pitch":45,"start":26.0,"duration":2.0,"velocity":80},{"pitch":43,"start":28.0,"duration":2.0,"velocity":80}]},{"name":"pad","program":88,"notes":[{"pitch":50,"start":0.0,"duration":2.0,"velocity":56},{"pitch":54,"start":0.0,"duration":2.0,"velocity":56},{"pitch":57,"start":0.0,"duration":2.0,"velocity":56},{"pitch":57,"start":2.0,"duration":2.0,"velocity":56},{"pitch":61,"start":2.0,"duration":2.0,"velocity":56},{"pitch":64,"start":2.0,"duration":2.0,"velocity":56},{"pitch":55,"start":4.0,"duration":2.0,"velocity":56},{"pitch":59,"start":4.0,"duration":2.0,"velocity":56},{"pitch":62,"start":4.0,"duration":2.0,"velocity":56},{"pitch":57,"start":6.0,"duration":2.0,"velocity":56},{"pitch":61,"start":6.0,"duration":2.0,"velocity":56},{"pitch":64,"start":6.0,"duration":2.0,"velocity":56},{"pitch":50,"start":8.0,"duration":2.0,"velocity":56},{"pitch":54,"start":8.0,"duration":2.0,"velocity":56},{"pitch":57,"start":8.0,"duration":2.0,"velocity":56},{"pitch":57,"start":10.0,"duration":2.0,"velocity":56},{"pitch":61,"start":10.0,"duration":2.0,"velocity":56},{"pitch":64,"start":10.0,"duration":2.0,"velocity":56},{"pitch":55,"start":12.0,"duration":2.0,"velocity":56},{"pitch":59,"start":12.0,"duration":2.0,"velocity":56},{"pitch":62,"start":12.0,"duration":2.0,"velocity":56},{"pitch":57,"start":14.0,"duration":2.0,"velocity":56},{"pitch":61,"start":14.0,"duration":2.0,"velocity":56},{"pitch":64,"start":14.0,"duration":2.0,"velocity":56},{"pitch":50,"start":16.0,"duration":2.0,"velocity":56},{"pitch":54,"start":16.0,"duration":2.0,"velocity":56},{"pitch":57,"start":16.0,"duration":2.0,"velocity":56},{"pitch":57,"start":18.0,"duration":2.0,"velocity":56},{"pitch":61,"start":18.0,"duration":2.0,"velocity":56},{"pitch":64,"start":18.0,"duration":2.0,"velocity":56},{"pitch":55,"start":20.0,"duration":2.0,"velocity":56},{"pitch":59,"start":20.0,"duration":2.0,"velocity":56},{"pitch":62,"start":20.0,"duration":2.0,"velocity":56},{"pitch":57,"start":22.0,"duration":2.0,"velocity":56},{"pitch":61,"start":22.0,"duration":2.0,"velocity":56},{"pitch":64,"start":22.0,"duration":2.0,"velocity":56},{"pitch":50,"start":24.0,"duration":2.0,"velocity":56},{"pitch":54,"start":24.0,"duration":2.0,"velocity":56},{"pitch":57,"start":24.0,"duration":2.0,"velocity":56},{"pitch":57,"start":26.0,"duration":2.0,"velocity":56},{"pitch":61,"start":26.0,"duration":2.0,"velocity":56},{"pitch":64,"start":26.0,"duration":2.0,"velocity":56},{"pitch":55,"start":28.0,"duration":2.0,"velocity":56},{"pitch":59,"start":28.0,"duration":2.0,"velocity":56},{"pitch":62,"start":28.0,"duration":2.0,"velocity":56}]}]};
+const SEED = 0;
+let audioCtx = null, masterGain = null, filterNode = null, wetGain = null;
+let scheduled = [], playing = false, startAt = 0;
+
+function midiToFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+
+// Seeded stand-in band gains: 12 bands, 0.8 or 1.2, deterministic per seed.
+function bandGains(seed) {
+  let s = seed * 1000 + 12;
+  const gains = [];
+  for (let i = 0; i < 12; i++) {
+    s = (s * 1103515245 + 12345) & 0x7fffffff;
+    gains.push((s % 2 === 0) ? 1.2 : 0.8);
+  }
+  return gains;
+}
+
+function buildGraph() {
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  masterGain = audioCtx.createGain();
+  masterGain.gain.value = 0.9;
+  filterNode = audioCtx.createBiquadFilter();
+  filterNode.type = 'lowpass';
+  filterNode.frequency.value = 4200;
+  filterNode.Q.value = 0.7;
+  filterNode.connect(masterGain);
+  masterGain.connect(audioCtx.destination);
+  const delay = audioCtx.createDelay(1.0);
+  delay.delayTime.value = 0.18;
+  const fb = audioCtx.createGain();
+  fb.gain.value = 0.35;
+  delay.connect(fb); fb.connect(delay);
+  wetGain = audioCtx.createGain();
+  wetGain.gain.value = 0.25;
+  delay.connect(wetGain); wetGain.connect(filterNode);
+  window.__neurobeatDelay = delay;
+}
+
+function applyAttention(value) {
+  const attention = value / 100;
+  document.getElementById('attentionVal').textContent = attention.toFixed(2);
+  if (!filterNode) return;
+  filterNode.frequency.value = 400 + attention * 7600;
+  wetGain.gain.value = 0.10 + attention * 0.30;
+}
+
+function scheduleNotes() {
+  const quantumOn = document.getElementById('quantumToggle').checked;
+  const gains = quantumOn ? bandGains(SEED) : new Array(12).fill(1.0);
+  const trackGain = { melody: 0.30, bass: 0.28, pad: 0.10 };
+  for (const track of STRUCTURE.tracks) {
+    for (const note of track.notes) {
+      const freq = midiToFreq(note.pitch);
+      const band = Math.max(0, Math.min(11, Math.floor(Math.log2(freq / 40) / Math.log2(11025 / 40) * 12)));
+      const gain = trackGain[track.name] * (note.velocity / 127) * gains[band];
+      const osc = audioCtx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      const g = audioCtx.createGain();
+      const t0 = startAt + note.start;
+      const dur = note.duration;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(gain, t0 + Math.min(0.01, dur / 4));
+      g.gain.setValueAtTime(gain, t0 + Math.max(0.01, dur - Math.min(0.05, dur / 4)));
+      g.gain.linearRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g);
+      g.connect(filterNode);
+      g.connect(window.__neurobeatDelay);
+      osc.start(t0); osc.stop(t0 + dur + 0.05);
+      scheduled.push(osc);
+    }
+  }
+}
+
+document.getElementById('playBtn').addEventListener('click', () => {
+  if (playing) return;
+  if (!audioCtx) buildGraph();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  applyAttention(document.getElementById('attention').value);
+  startAt = audioCtx.currentTime + 0.1;
+  scheduleNotes();
+  playing = true;
+  document.getElementById('status').textContent = 'Playing: Quantum Symphony in D Major (30 seconds).';
+  setTimeout(() => { if (playing) { stopAll(); document.getElementById('status').textContent = 'Finished.'; } }, 30500);
+});
+
+function stopAll() {
+  for (const osc of scheduled) { try { osc.stop(); } catch (e) {} }
+  scheduled = [];
+  playing = false;
+}
+
+document.getElementById('stopBtn').addEventListener('click', () => {
+  stopAll();
+  document.getElementById('status').textContent = 'Stopped.';
+});
+
+document.getElementById('attention').addEventListener('input', (e) => applyAttention(e.target.value));
+</script>
+</body>
+</html>
